@@ -18,30 +18,6 @@ const POSTS = [
   }
 ];
 
-const themeToggle = document.getElementById('theme-toggle');
-
-if (themeToggle) {
-  const root = document.documentElement;
-  const themeLabel = themeToggle.querySelector('.theme-label');
-  const savedTheme = localStorage.getItem('theme');
-  const applyTheme = (theme) => {
-    root.setAttribute('data-theme', theme);
-    if (themeLabel) {
-      themeLabel.textContent = theme === 'dark' ? 'Dark' : 'Light';
-    }
-    const nextTheme = theme === 'dark' ? 'light' : 'dark';
-    themeToggle.setAttribute('aria-label', `Switch to ${nextTheme} mode`);
-  };
-
-  applyTheme(savedTheme === 'dark' ? 'dark' : 'light');
-
-  themeToggle.addEventListener('click', () => {
-    const nextTheme = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-    applyTheme(nextTheme);
-    localStorage.setItem('theme', nextTheme);
-  });
-}
-
 const postList = document.getElementById('post-list');
 const postContent = document.getElementById('post-content');
 const homePostList = document.getElementById('home-post-list');
